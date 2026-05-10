@@ -86,7 +86,19 @@ builder.Services.AddAuthorization(options =>
         policy.RequireRole("admin");
     });
 });
-   
+
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowedClients", policy =>
+    {
+        policy.WithOrigins(
+                "https://localhost:5003",  // existing MVC client
+                "https://localhost:5004")  // new Blazor WASM client
+              .AllowAnyHeader()
+              .AllowAnyMethod();
+    });
+});
 
 var app = builder.Build();
 
@@ -100,6 +112,8 @@ using (var scope = app.Services.CreateScope())
 
 app.UseSwagger();
 app.UseSwaggerUI();
+
+app.UseCors("AllowedClients");
 
 //TODO: Add authentication and authorization middleware
 app.UseAuthentication();

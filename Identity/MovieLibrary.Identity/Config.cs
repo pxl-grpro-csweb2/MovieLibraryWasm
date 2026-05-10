@@ -58,7 +58,37 @@ public static class Config
             // Return access token alongside identity token so the UI can call the API
             AllowOfflineAccess = true,
             AlwaysIncludeUserClaimsInIdToken = true
-        }
+        },
+
+        new Client
+{
+    ClientId = "movielibrary.blazor",
+    ClientName = "Movie Library Blazor WebAssembly",
+    AllowedGrantTypes = GrantTypes.Code,
+    RequirePkce = true,
+    RequireClientSecret = false,  // Public client: SPA cannot safely store a secret
+
+    AllowedCorsOrigins = { "https://localhost:5004" },
+
+    RedirectUris =
+    {
+        "https://localhost:5004/authentication/login-callback"
+    },
+    PostLogoutRedirectUris =
+    {
+        "https://localhost:5004/authentication/logout-callback"
+    },
+
+    AllowedScopes =
+    {
+        "openid",
+        "profile",
+        "movielibrary.read",
+        "movielibrary.write"
+    },
+
+    AlwaysIncludeUserClaimsInIdToken = true
+}
     ];
 
 

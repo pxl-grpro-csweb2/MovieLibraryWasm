@@ -21,6 +21,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Frontend", "Frontend", "{74
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Identity", "Identity", "{A2C6EB9D-24B5-4AD3-821A-52357C947D23}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MovieLibrary.BlazorWasm", "Frontend\LibraryLibrary.BlazorWasm\MovieLibrary.BlazorWasm.csproj", "{D8FBE17D-2E4C-3525-634F-9ED264CD6330}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -103,6 +105,18 @@ Global
 		{D890D4CE-1F38-43D4-83EF-DD0EF97CB23D}.Release|x64.Build.0 = Release|Any CPU
 		{D890D4CE-1F38-43D4-83EF-DD0EF97CB23D}.Release|x86.ActiveCfg = Release|Any CPU
 		{D890D4CE-1F38-43D4-83EF-DD0EF97CB23D}.Release|x86.Build.0 = Release|Any CPU
+		{D8FBE17D-2E4C-3525-634F-9ED264CD6330}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D8FBE17D-2E4C-3525-634F-9ED264CD6330}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D8FBE17D-2E4C-3525-634F-9ED264CD6330}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{D8FBE17D-2E4C-3525-634F-9ED264CD6330}.Debug|x64.Build.0 = Debug|Any CPU
+		{D8FBE17D-2E4C-3525-634F-9ED264CD6330}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{D8FBE17D-2E4C-3525-634F-9ED264CD6330}.Debug|x86.Build.0 = Debug|Any CPU
+		{D8FBE17D-2E4C-3525-634F-9ED264CD6330}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D8FBE17D-2E4C-3525-634F-9ED264CD6330}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D8FBE17D-2E4C-3525-634F-9ED264CD6330}.Release|x64.ActiveCfg = Release|Any CPU
+		{D8FBE17D-2E4C-3525-634F-9ED264CD6330}.Release|x64.Build.0 = Release|Any CPU
+		{D8FBE17D-2E4C-3525-634F-9ED264CD6330}.Release|x86.ActiveCfg = Release|Any CPU
+		{D8FBE17D-2E4C-3525-634F-9ED264CD6330}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -114,5 +128,9 @@ Global
 		{47BBD054-E40B-439F-8552-1D86621ACA21} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 		{3C24A23E-F81E-464C-A68E-B7251BA6A177} = {7474E8EA-4879-4BAD-BC3F-FB7A2DC6047B}
 		{D890D4CE-1F38-43D4-83EF-DD0EF97CB23D} = {A2C6EB9D-24B5-4AD3-821A-52357C947D23}
+		{D8FBE17D-2E4C-3525-634F-9ED264CD6330} = {7474E8EA-4879-4BAD-BC3F-FB7A2DC6047B}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {C64FBD86-62C9-4CAE-AE3B-E0B0C6E213E8}
 	EndGlobalSection
 EndGlobal

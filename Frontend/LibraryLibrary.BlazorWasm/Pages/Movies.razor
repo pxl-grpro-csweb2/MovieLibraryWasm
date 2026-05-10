@@ -1,0 +1,52 @@
+﻿@page "/movies"
+@inject IHttpClientFactory HttpClientFactory
+@inject TokenProvider TokenProvider
+
+<PageTitle>Films</PageTitle>
+
+<h1>Films</h1>
+
+@if (movies == null)
+{
+    <p><em>Gegevens laden...</em></p>
+}
+else if (movies.Length == 0)
+{
+    <p>Geen films gevonden.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Titel</th>
+                <th>Jaar</th>
+                <th>Genre</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var movie in movies)
+            {
+                <tr>
+                    <td>@movie.Title</td>
+                    <td>@movie.ReleaseYear</td>
+                    <td>@movie.Genre?.Name</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    private MovieDto[]? movies;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var client = HttpClientFactory.CreateClient("MovieLibrary.Api");
+        await TokenProvider.AttachTokenIfAvailableAsync(client);
+        movies = await client.GetFromJsonAsync<MovieDto[]>("movies");
+    }
+
+    private record MovieDto(int Id, string Title, int ReleaseYear, int GenreId, GenreDto? Genre);
+    private record GenreDto(int Id, string Name);
+}
