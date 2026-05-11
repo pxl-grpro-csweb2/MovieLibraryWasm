@@ -1,4 +1,3 @@
-
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
 using MovieLibrary.BlazorWasm;
@@ -21,6 +20,10 @@ namespace MovieLibrary.BlazorWasm
                 options.ProviderOptions.ResponseType = "code";
                 options.ProviderOptions.DefaultScopes.Add("movielibrary.read");
                 options.ProviderOptions.DefaultScopes.Add("movielibrary.write");
+                options.ProviderOptions.PostLogoutRedirectUri = "authentication/logout-callback";
+
+                // Configure post-logout redirect
+                options.ProviderOptions.PostLogoutRedirectUri = builder.HostEnvironment.BaseAddress + "authentication/logout-callback";
             });
 
             // Single HttpClient for all API calls (token is attached conditionally via TokenProvider)
